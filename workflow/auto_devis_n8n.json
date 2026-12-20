@@ -1,0 +1,339 @@
+{
+  "name": "Devis",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Demande de Devis",
+        "formDescription": "Merci de remplir ce formulaire, nous reviendrons vers vous dans l'heure.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Quel est votre nom ?",
+              "placeholder": "Votre nom",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Quel est votre Email ?",
+              "fieldType": "email",
+              "placeholder": "Votre email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Quel est votre budget ?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "150 000FCFA - 450 000FCFA"
+                  },
+                  {
+                    "option": "460 000FCFA - 900 000FCFA"
+                  },
+                  {
+                    "option": "950 000FCFA - 1 500 000FCFA"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Quel est votre message ?",
+              "fieldType": "textarea",
+              "placeholder": "votre message",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2838f39c-5f5e-4470-a5b0-4f66d334c4c4",
+      "name": "Formulaire de demande de Devis",
+      "webhookId": "2c3b1ce0-26b1-4167-a504-616a6b6c30d4"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['Quel est votre budget ?'] }}",
+                    "rightValue": "150 000FCFA - 450 000FCFA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "5b77289f-ec9d-4b72-9f5b-7c4e954ad10d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "150 000FCFA - 450 000FCFA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "75c4518f-e313-412f-acaf-fff83ad9fad9",
+                    "leftValue": "={{ $json['Quel est votre budget ?'] }}",
+                    "rightValue": "460 000FCFA - 900 000FCFA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "460 000FCFA - 900 000FCFA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "8459ece5-1311-47e1-b0dd-56e0ac8bf4b4",
+                    "leftValue": "={{ $json['Quel est votre budget ?'] }}",
+                    "rightValue": "950 000FCFA - 1 500 000FCFA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "950 000FCFA - 1 500 000FCFA"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        -16
+      ],
+      "id": "e33437b7-5f77-426d-94ef-8a08f05c9103",
+      "name": "Switch budget de devis"
+    },
+    {
+      "parameters": {
+        "sendTo": "pyrecore80@gmail.com",
+        "subject": "Nouvelle demande de devis",
+        "emailType": "text",
+        "message": "=Hello boss,\n\nVous avez une nouvelle demande de devis ! Voici les informations de l'utilisateur :\n\nNom : {{ $json['Quel est votre nom ?'] }}\nEmail : {{ $json['Quel est votre Email ?'] }}\nBudget : {{ $json['Quel est votre budget ?'] }}\nMessage : {{ $json['Quel est votre message ?'] }}\nDate d'envoie : {{ $json.submittedAt }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        -208
+      ],
+      "id": "5a2ef1b4-f2db-43c5-8af6-19dad26e1e7e",
+      "name": "Envoyer message PETIT BUDGET",
+      "webhookId": "8b39b2b1-2a7f-43cc-b44b-420065be72b3"
+    },
+    {
+      "parameters": {
+        "sendTo": "pyrecore80@gmail.com",
+        "subject": "Nouvelle demande de devis",
+        "emailType": "text",
+        "message": "=Hello boss,\n\nVous avez une nouvelle demande de devis ! Voici les informations de l'utilisateur :\n\nNom : {{ $json['Quel est votre nom ?'] }}\nEmail : {{ $json['Quel est votre Email ?'] }}\nBudget : {{ $json['Quel est votre budget ?'] }}\nMessage : {{ $json['Quel est votre message ?'] }}\nDate d'envoie : {{ $json.submittedAt }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        0
+      ],
+      "id": "2d9c0411-012e-49b8-8da8-1f5910f1fec8",
+      "name": "Envoyer message MOYEN BUDGET",
+      "webhookId": "8b39b2b1-2a7f-43cc-b44b-420065be72b3"
+    },
+    {
+      "parameters": {
+        "sendTo": "pyrecore80@gmail.com",
+        "subject": "Nouvelle demande de devis",
+        "emailType": "text",
+        "message": "=Hello boss,\n\nVous avez une nouvelle demande de devis ! Voici les informations de l'utilisateur :\n\nNom : {{ $json['Quel est votre nom ?'] }}\nEmail : {{ $json['Quel est votre Email ?'] }}\nBudget : {{ $json['Quel est votre budget ?'] }}\nMessage : {{ $json['Quel est votre message ?'] }}\nDate d'envoie : {{ $json.submittedAt }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        208
+      ],
+      "id": "a8f40d60-1745-4aed-8be3-4ec8f883be36",
+      "name": "Envoyer message HAUT BUDGET",
+      "webhookId": "8b39b2b1-2a7f-43cc-b44b-420065be72b3"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_3574818775739706991"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        0
+      ],
+      "id": "334fe170-1b81-43bf-b909-f362cfeedec2",
+      "name": "Label pour les messages MOYEN",
+      "webhookId": "ff190c50-b028-4dd5-8403-12e22221b78e"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_7082876423825795418"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        208
+      ],
+      "id": "4f8262d1-966e-4155-810b-06c878515292",
+      "name": "Label pour les messages HAUT",
+      "webhookId": "ff190c50-b028-4dd5-8403-12e22221b78e"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_5786566902720162309"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        752,
+        -208
+      ],
+      "id": "ac5350d0-98ad-49c6-b982-486064a1a14d",
+      "name": "Label pour les messages BAS",
+      "webhookId": "ff190c50-b028-4dd5-8403-12e22221b78e"
+    }
+  ],
+  "connections": {
+    "Formulaire de demande de Devis": {
+      "main": [
+        [
+          {
+            "node": "Switch budget de devis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch budget de devis": {
+      "main": [
+        [
+          {
+            "node": "Envoyer message PETIT BUDGET",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Envoyer message MOYEN BUDGET",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Envoyer message HAUT BUDGET",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer message PETIT BUDGET": {
+      "main": [
+        [
+          {
+            "node": "Label pour les messages BAS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer message MOYEN BUDGET": {
+      "main": [
+        [
+          {
+            "node": "Label pour les messages MOYEN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Envoyer message HAUT BUDGET": {
+      "main": [
+        [
+          {
+            "node": "Label pour les messages HAUT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {}
+}
